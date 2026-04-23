@@ -40,15 +40,15 @@ export function NotFound() {
           </Link>
           <Link
             to="/contact"
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-[#1a6b3c] border-2 border-[#1a6b3c] font-semibold rounded-full hover:bg-[#faf8f5] transition-all hover:shadow-xl hover:scale-105"
+            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-[#1a6b3c] font-semibold rounded-full hover:bg-[#faf8f5] transition-all hover:shadow-xl hover:scale-105 dark:bg-[#0f1a13] dark:text-white dark:hover:bg-[#1a2c24]"
           >
             <Search size={20} />
             Nous contacter
           </Link>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-[#1a6b3c]/10">
-          <p className="text-[#6b6b6b] mb-4">Pages populaires :</p>
+        <div className="mt-16 pt-8 dark:border-t dark:border-[#1a2c24]">
+          <p className="text-[#6b6b6b] mb-4 dark:text-white/70">Pages populaires :</p>
           <div className="flex flex-wrap gap-3 justify-center">
             <Link to="/about" className="text-[#1a6b3c] hover:underline">À Propos</Link>
             <span className="text-[#6b6b6b]">•</span>

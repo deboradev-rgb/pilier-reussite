@@ -1,6 +1,175 @@
 import { motion } from "motion/react";
 import { Briefcase, Heart, Users, BookOpen, Target, TrendingUp } from "lucide-react";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { useState, useEffect } from "react";
+
+// Composant pour l'image avec modal de zoom
+function ZoomableImage({ src, alt, className }) {
+  const [isZoomed, setIsZoomed] = useState(false);
+
+  return (
+    <>
+      <motion.div
+        className="cursor-pointer overflow-hidden h-full"
+        whileHover={{ scale: 1.05 }}
+        transition={{ duration: 0.3 }}
+        onClick={() => setIsZoomed(true)}
+      >
+        <ImageWithFallback
+          src={src}
+          alt={alt}
+          className={`w-full h-full object-cover ${className}`}
+        />
+      </motion.div>
+
+      {isZoomed && (
+        <div
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/95 backdrop-blur-md cursor-pointer"
+          onClick={() => setIsZoomed(false)}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            className="relative max-w-5xl w-full mx-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={src}
+              alt={alt}
+              className="w-full h-auto max-h-[90vh] object-contain rounded-2xl"
+            />
+            <button
+              onClick={() => setIsZoomed(false)}
+              className="absolute -top-12 right-0 p-2 rounded-full bg-white/20 hover:bg-white/30 transition-colors"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </motion.div>
+        </div>
+      )}
+    </>
+  );
+}
+
+// Composant pour les images animées (carrousel)
+function AnimatedImageGroup({ images, alt, className }) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isZoomed, setIsZoomed] = useState(false);
+
+  useEffect(() => {
+    if (images.length > 1) {
+      const interval = setInterval(() => {
+        setCurrentIndex((prev) => (prev + 1) % images.length);
+      }, 4000);
+      return () => clearInterval(interval);
+    }
+  }, [images.length]);
+
+  return (
+    <>
+      <motion.div
+        className="relative w-full h-full cursor-pointer overflow-hidden"
+        whileHover={{ scale: 1.05 }}
+        transition={{ duration: 0.3 }}
+        onClick={() => setIsZoomed(true)}
+      >
+        <motion.div
+          key={currentIndex}
+          initial={{ opacity: 0, scale: 1.1 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.9 }}
+          transition={{ duration: 0.5 }}
+          className="w-full h-full"
+        >
+          <ImageWithFallback
+            src={images[currentIndex]}
+            alt={`${alt} - ${currentIndex + 1}`}
+            className={`w-full h-full object-cover ${className}`}
+          />
+        </motion.div>
+        
+        {images.length > 1 && (
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
+            {images.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setCurrentIndex(idx);
+                }}
+                className={`w-1.5 h-1.5 rounded-full transition-all ${
+                  idx === currentIndex ? 'bg-white w-3' : 'bg-white/50'
+                }`}
+              />
+            ))}
+          </div>
+        )}
+      </motion.div>
+
+      {isZoomed && (
+        <div
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/95 backdrop-blur-md cursor-pointer"
+          onClick={() => setIsZoomed(false)}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            className="relative max-w-5xl w-full mx-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={images[currentIndex]}
+              alt={alt}
+              className="w-full h-auto max-h-[90vh] object-contain rounded-2xl"
+            />
+            
+            {images.length > 1 && (
+              <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-between px-4">
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+                  }}
+                  className="p-2 rounded-full bg-white/20 hover:bg-white/30 transition-colors"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setCurrentIndex((prev) => (prev + 1) % images.length);
+                  }}
+                  className="p-2 rounded-full bg-white/20 hover:bg-white/30 transition-colors"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+            )}
+            
+            <button
+              onClick={() => setIsZoomed(false)}
+              className="absolute -top-12 right-0 p-2 rounded-full bg-white/20 hover:bg-white/30 transition-colors"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </motion.div>
+        </div>
+      )}
+    </>
+  );
+}
 
 export function Actions() {
   const fadeInUp = {
@@ -10,6 +179,33 @@ export function Actions() {
     transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
   };
 
+  // Images pour chaque programme
+  const programImages = {
+    entrepreneuriat: [new URL('../../assets/parakouu.jpeg', import.meta.url).href],
+    spirituel: [new URL('../../assets/Spirituel.jpeg', import.meta.url).href],
+    leadership: [
+      new URL('../../assets/parakou6.jpeg', import.meta.url).href,
+      new URL('../../assets/parakou7.jpeg', import.meta.url).href
+    ],
+    excellence: [
+      new URL('../../assets/Eleve6.jpeg', import.meta.url).href,
+      new URL('../../assets/Eleve5.jpeg', import.meta.url).href
+    ],
+    orientation: [
+      new URL('../../assets/Eleve4.jpeg', import.meta.url).href,
+      new URL('../../assets/maman.jpeg', import.meta.url).href,
+      new URL('../../assets/propos.jpeg', import.meta.url).href
+    ],
+    personnel: [
+      new URL('../../assets/Maman1.jpeg', import.meta.url).href,
+      new URL('../../assets/propos.jpeg', import.meta.url).href,
+      new URL('../../assets/Etudiant2.jpeg', import.meta.url).href
+    ]
+  };
+
+  // Image hero
+  const heroImage = new URL('../../assets/parakou3.jpeg', import.meta.url).href;
+
   const actions = [
     {
       icon: Briefcase,
@@ -18,11 +214,10 @@ export function Actions() {
       impact: "120+ jeunes entrepreneurs accompagnés",
       achievements: [
         "50+ projets lancés avec succès",
-        "25 jeunes ayant obtenu des financements",
         "Taux de survie de 75% après 2 ans"
       ],
       color: "from-[#1a6b3c] to-[#2d8659]",
-      image: "https://images.unsplash.com/photo-1543579135-7da3425f2dd5?w=800&q=80"
+      imageKey: "entrepreneuriat"
     },
     {
       icon: Heart,
@@ -35,7 +230,7 @@ export function Actions() {
         "Mentorat spirituel individuel"
       ],
       color: "from-[#c9a227] to-[#d4a829]",
-      image: "https://images.unsplash.com/photo-1689763408012-8aa7d2dcd3d0?w=800&q=80"
+      imageKey: "spirituel"
     },
     {
       icon: Users,
@@ -43,12 +238,12 @@ export function Actions() {
       description: "Formation intensive aux compétences de leadership, communication, gestion d'équipe et intelligence émotionnelle. Nous préparons les futurs leaders à avoir un impact positif dans leurs communautés et organisations.",
       impact: "180+ leaders formés",
       achievements: [
-        "Ateliers mensuels de leadership",
+        "Ateliers de formation",
         "Programme de mentorat leadership",
         "Projets communautaires dirigés"
       ],
       color: "from-[#8b4513] to-[#a0522d]",
-      image: "https://images.unsplash.com/photo-1694286080685-279d3b3c8dfb?w=800&q=80"
+      imageKey: "leadership"
     },
     {
       icon: BookOpen,
@@ -57,11 +252,11 @@ export function Actions() {
       impact: "200+ étudiants soutenus",
       achievements: [
         "Tutorat dans 15+ disciplines",
-        "Ateliers méthodologiques mensuels",
+        "Ateliers méthodologiques",
         "Taux de réussite de 92%"
       ],
       color: "from-[#2d8659] to-[#1a6b3c]",
-      image: "https://images.unsplash.com/photo-1632215863153-0dae7657d0a9?w=800&q=80"
+      imageKey: "excellence"
     },
     {
       icon: Target,
@@ -74,7 +269,7 @@ export function Actions() {
         "Réseau de 100+ entreprises partenaires"
       ],
       color: "from-[#d4a829] to-[#c9a227]",
-      image: "https://images.unsplash.com/photo-1688302528802-c9f5d5d56c5b?w=800&q=80"
+      imageKey: "orientation"
     },
     {
       icon: TrendingUp,
@@ -87,12 +282,12 @@ export function Actions() {
         "Communauté de soutien active"
       ],
       color: "from-[#1a6b3c] to-[#c9a227]",
-      image: "https://images.unsplash.com/photo-1632215863153-0dae7657d0a9?w=800&q=80"
+      imageKey: "personnel"
     }
   ];
 
   return (
-    <div className="bg-[#faf8f5]">
+    <div className="bg-gradient-to-br from-[#0f1a13] to-[#1a3a2a]">
       {/* Hero Section */}
       <section className="relative overflow-hidden py-20 lg:py-28 bg-gradient-to-br from-[#0a1f0f] via-[#1a3a2a] to-[#0a1f0f] text-white">
         {/* Animated Background Elements */}
@@ -122,27 +317,16 @@ export function Actions() {
             }}
             className="absolute bottom-10 right-10 h-80 w-80 rounded-full bg-[#f6c34b]/15 blur-3xl"
           />
-          <motion.div
-            animate={{
-              rotate: [0, 360]
-            }}
-            transition={{
-              duration: 20,
-              repeat: Infinity,
-              ease: "linear"
-            }}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[500px] rounded-full border border-white/5"
-          />
         </div>
 
         <div className="container mx-auto px-4 lg:px-8 relative z-10">
           <div className="grid gap-12 lg:grid-cols-2 items-center">
             <motion.div
-              initial={{ opacity: 0, x: 40 }}
+              initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-              className="relative order-2 lg:order-1"
+              className="order-2 lg:order-1"
             >
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -168,7 +352,7 @@ export function Actions() {
               </h1>
 
               <p className="text-lg leading-8 text-white/80 mb-8">
-                Découvrez comment nos programmes concrets et nos actions sur le terrain transforment la réalité de centaines de jeunes béninois chaque jour.
+                Découvrez comment nos programmes concrets et nos actions sur le terrain transforment la réalité de centaines de jeunes béninois et africains chaque jour.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4">
@@ -204,7 +388,7 @@ export function Actions() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-              className="relative"
+              className="relative order-1 lg:order-2"
             >
               {/* Floating Action Cards */}
               <div className="relative h-96">
@@ -218,7 +402,7 @@ export function Actions() {
                     repeat: Infinity,
                     ease: "easeInOut"
                   }}
-                  className="absolute top-0 left-0 w-48 h-32 rounded-2xl bg-gradient-to-br from-[#f6c34b]/20 to-[#d4a829]/20 backdrop-blur-xl border border-white/10 shadow-2xl"
+                  className="absolute top-0 left-0 w-48 h-32 rounded-2xl bg-gradient-to-br from-[#f6c34b]/20 to-[#d4a829]/20 backdrop-blur-xl shadow-2xl"
                 >
                   <div className="p-4 h-full flex flex-col justify-between">
                     <div className="w-8 h-8 rounded-lg bg-[#f6c34b] flex items-center justify-center">
@@ -242,7 +426,7 @@ export function Actions() {
                     ease: "easeInOut",
                     delay: 1
                   }}
-                  className="absolute top-20 right-0 w-44 h-28 rounded-2xl bg-gradient-to-br from-[#46b17f]/20 to-[#2d8659]/20 backdrop-blur-xl border border-white/10 shadow-2xl"
+                  className="absolute top-20 right-0 w-44 h-28 rounded-2xl bg-gradient-to-br from-[#46b17f]/20 to-[#2d8659]/20 backdrop-blur-xl shadow-2xl"
                 >
                   <div className="p-4 h-full flex flex-col justify-between">
                     <div className="w-8 h-8 rounded-lg bg-[#46b17f] flex items-center justify-center">
@@ -266,7 +450,7 @@ export function Actions() {
                     ease: "easeInOut",
                     delay: 2
                   }}
-                  className="absolute bottom-0 left-8 w-52 h-36 rounded-2xl bg-gradient-to-br from-[#2d8659]/20 to-[#1a6b3c]/20 backdrop-blur-xl border border-white/10 shadow-2xl"
+                  className="absolute bottom-0 left-8 w-52 h-36 rounded-2xl bg-gradient-to-br from-[#2d8659]/20 to-[#1a6b3c]/20 backdrop-blur-xl shadow-2xl"
                 >
                   <div className="p-4 h-full flex flex-col justify-between">
                     <div className="w-8 h-8 rounded-lg bg-[#2d8659] flex items-center justify-center">
@@ -280,7 +464,7 @@ export function Actions() {
                 </motion.div>
               </div>
 
-              {/* Central Image */}
+              {/* Central Image avec parakou3.jpeg */}
               <motion.div
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.3 }}
@@ -288,10 +472,10 @@ export function Actions() {
               >
                 <div className="rounded-[32px] border border-white/10 bg-white/5 p-2 shadow-2xl shadow-black/20 backdrop-blur-xl">
                   <div className="overflow-hidden rounded-[28px] bg-[#0f1a13]">
-                    <ImageWithFallback
-                      src="https://images.unsplash.com/photo-1689763408012-8aa7d2dcd3d0?w=600&q=80"
+                    <ZoomableImage
+                      src={heroImage}
                       alt="Actions de transformation"
-                      className="h-64 w-full object-cover transition-transform duration-700 hover:scale-110"
+                      className="h-64 w-full object-cover"
                     />
                   </div>
                 </div>
@@ -309,7 +493,7 @@ export function Actions() {
                   }}
                   className="absolute -top-4 -right-4 bg-[#f6c34b] text-[#0f1a13] px-4 py-2 rounded-full text-sm font-bold shadow-xl"
                 >
-                  8 ans d'impact
+                  9 ans d'impact
                 </motion.div>
               </motion.div>
             </motion.div>
@@ -318,7 +502,7 @@ export function Actions() {
       </section>
 
       {/* Actions Grid */}
-      <section className="py-20 lg:py-32">
+      <section id="actions" className="py-20 lg:py-32">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="space-y-16 lg:space-y-24">
             {actions.map((action, index) => (
@@ -329,14 +513,22 @@ export function Actions() {
                   index % 2 === 1 ? "lg:flex-row-reverse" : ""
                 }`}
               >
-                {/* Image */}
+                {/* Image avec carrousel ou image simple */}
                 <div className={`relative ${index % 2 === 1 ? "lg:order-2" : ""}`}>
                   <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl">
-                    <ImageWithFallback
-                      src={action.image}
-                      alt={action.title}
-                      className="w-full h-full object-cover"
-                    />
+                    {programImages[action.imageKey] && programImages[action.imageKey].length === 1 ? (
+                      <ZoomableImage
+                        src={programImages[action.imageKey][0]}
+                        alt={action.title}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <AnimatedImageGroup
+                        images={programImages[action.imageKey]}
+                        alt={action.title}
+                        className="w-full h-full"
+                      />
+                    )}
                     <div className={`absolute inset-0 bg-gradient-to-br ${action.color} opacity-20`} />
                   </div>
                   <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-[#c9a227] rounded-full blur-3xl opacity-20" />
@@ -348,23 +540,23 @@ export function Actions() {
                     <action.icon className="text-white" size={32} />
                   </div>
 
-                  <h2 className="font-display font-bold text-3xl lg:text-4xl text-[#0f1a13] mb-4">
+                  <h2 className="font-display font-bold text-3xl lg:text-4xl text-white mb-4">
                     {action.title}
                   </h2>
 
-                  <p className="text-lg text-[#6b6b6b] leading-relaxed mb-6">
+                  <p className="text-lg text-white/70 leading-relaxed mb-6">
                     {action.description}
                   </p>
 
-                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#1a6b3c]/10 rounded-full mb-6">
-                    <span className="font-semibold text-[#1a6b3c]">{action.impact}</span>
+                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#1a6b3c]/20 rounded-full mb-6">
+                    <span className="font-semibold text-[#c9a227]">{action.impact}</span>
                   </div>
 
                   <div className="space-y-3">
                     {action.achievements.map((achievement, idx) => (
                       <div key={idx} className="flex items-start gap-3">
                         <div className="w-2 h-2 bg-[#c9a227] rounded-full mt-2 flex-shrink-0" />
-                        <p className="text-[#6b6b6b]">{achievement}</p>
+                        <p className="text-white/70">{achievement}</p>
                       </div>
                     ))}
                   </div>
@@ -376,7 +568,7 @@ export function Actions() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 lg:py-32 bg-white">
+      <section className="py-20 lg:py-32">
         <div className="container mx-auto px-4 lg:px-8">
           <motion.div
             {...fadeInUp}

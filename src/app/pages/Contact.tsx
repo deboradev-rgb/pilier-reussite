@@ -153,7 +153,8 @@ export function Contact() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-6 py-3 text-sm font-medium text-white/90 backdrop-blur-xl mb-8"
+              className="inline-flex items-center gap-3 rounded-full bg-white/10 px-6 py-3 text-sm font-medium text-white/90 backdrop-blur-xl mb-8 dark:bg-[#0f1a13]/50 dark:text-white/90"
+
             >
               <motion.div
                 animate={{ scale: [1, 1.2, 1] }}
@@ -192,7 +193,7 @@ export function Contact() {
               {
                 icon: Phone,
                 title: "Téléphone",
-                content: "+229 XX XX XX XX",
+                content: "+229 65 65 31 31",
                 detail: "Disponible 24/7",
                 gradient: "from-[#f6c34b] to-[#d4a829]",
                 delay: 0.1
@@ -200,7 +201,7 @@ export function Contact() {
               {
                 icon: Mail,
                 title: "Email",
-                content: "contact@pilierdelareussite.org",
+                content: "pilierdelareussite@gmail.com",
                 detail: "Réponse sous 24h",
                 gradient: "from-[#2d8659] to-[#1a6b3c]",
                 delay: 0.2
@@ -219,7 +220,8 @@ export function Contact() {
                 }}
                 className="group relative"
               >
-                <div className="relative rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 p-8 text-center shadow-2xl transition-all duration-500 hover:shadow-3xl hover:shadow-white/10">
+                <div className="relative rounded-3xl bg-white/5 backdrop-blur-xl p-8 text-center shadow-2xl transition-all duration-500 hover:shadow-3xl hover:shadow-white/10 dark:bg-[#0f1a13]/50 dark:shadow-2xl dark:hover:shadow-3xl dark:hover:shadow-white/10">
+
                   {/* Animated Icon */}
                   <motion.div
                     whileHover={{ scale: 1.1, rotate: 5 }}
@@ -297,7 +299,7 @@ export function Contact() {
                       <DialogTrigger asChild>
                         <Button
                           variant="outline"
-                          className="w-full px-4 py-3 h-auto justify-start text-left font-normal border-[#1a6b3c]/20 bg-[#faf8f5] hover:bg-[#f0ede7] transition-colors"
+                          className="w-full px-4 py-3 h-auto justify-start text-left font-normal bg-[#faf8f5] hover:bg-[#f0ede7] transition-colors dark:bg-[#0f1a13]/50 dark:hover:bg-[#1a2c24]/50 dark:text-white dark:border-[#1a2c24]"
                         >
                           <div className="flex items-center gap-3 w-full">
                             <Edit size={16} className="text-[#1a6b3c]" />
@@ -348,7 +350,7 @@ export function Contact() {
                       <DialogTrigger asChild>
                         <Button
                           variant="outline"
-                          className="w-full px-4 py-3 h-auto justify-start text-left font-normal border-[#1a6b3c]/20 bg-[#faf8f5] hover:bg-[#f0ede7] transition-colors"
+                          className="w-full px-4 py-3 h-auto justify-start text-left font-normal bg-[#faf8f5] hover:bg-[#f0ede7] transition-colors dark:bg-[#0f1a13]/50 dark:hover:bg-[#1a2c24]/50 dark:text-white dark:border-[#1a2c24]"
                         >
                           <div className="flex items-center gap-3 w-full">
                             <Edit size={16} className="text-[#1a6b3c]" />
@@ -401,7 +403,7 @@ export function Contact() {
                     <DialogTrigger asChild>
                       <Button
                         variant="outline"
-                        className="w-full px-4 py-3 h-auto justify-start text-left font-normal border-[#1a6b3c]/20 bg-[#faf8f5] hover:bg-[#f0ede7] transition-colors"
+                        className="w-full px-4 py-3 h-auto justify-start text-left font-normal bg-[#faf8f5] hover:bg-[#f0ede7] transition-colors dark:bg-[#0f1a13]/50 dark:hover:bg-[#1a2c24]/50 dark:text-white dark:border-[#1a2c24]"
                       >
                         <div className="flex items-center gap-3 w-full">
                           <Edit size={16} className="text-[#1a6b3c]" />
@@ -452,7 +454,7 @@ export function Contact() {
                     <DialogTrigger asChild>
                       <Button
                         variant="outline"
-                        className="w-full px-4 py-3 h-auto justify-start text-left font-normal border-[#1a6b3c]/20 bg-[#faf8f5] hover:bg-[#f0ede7] transition-colors"
+                        className="w-full px-4 py-3 h-auto justify-start text-left font-normal bg-[#faf8f5] hover:bg-[#f0ede7] transition-colors dark:bg-[#0f1a13]/50 dark:hover:bg-[#1a2c24]/50 dark:text-white dark:border-[#1a2c24]"
                       >
                         <div className="flex items-center gap-3 w-full">
                           <Edit size={16} className="text-[#1a6b3c]" />
@@ -510,7 +512,7 @@ export function Contact() {
                     <DialogTrigger asChild>
                       <Button
                         variant="outline"
-                        className="w-full px-4 py-3 h-auto justify-start text-left font-normal border-[#1a6b3c]/20 bg-[#faf8f5] hover:bg-[#f0ede7] transition-colors"
+                        className="w-full px-4 py-3 h-auto justify-start text-left font-normal bg-[#faf8f5] hover:bg-[#f0ede7] transition-colors dark:bg-[#0f1a13]/50 dark:hover:bg-[#1a2c24]/50 dark:text-white dark:border-[#1a2c24]"
                       >
                         <div className="flex items-center gap-3 w-full">
                           <Edit size={16} className="text-[#1a6b3c]" />
@@ -594,7 +596,7 @@ export function Contact() {
                     { day: "Samedi", hours: "9h00 - 14h00" },
                     { day: "Dimanche", hours: "Fermé" },
                   ].map((schedule, index) => (
-                    <div key={index} className="flex justify-between items-center py-3 border-b border-white/10 last:border-0">
+                    <div key={index} className="flex justify-between items-center py-3 last:border-0 dark:text-white/90">
                       <span className="text-white/90">{schedule.day}</span>
                       <span className="font-semibold text-[#d4af37]">{schedule.hours}</span>
                     </div>
@@ -602,11 +604,11 @@ export function Contact() {
                 </div>
               </div>
 
-              <div className="p-8 rounded-2xl bg-gradient-to-br from-[#faf8f5] to-white border border-[#1a6b3c]/10">
-                <h3 className="font-display text-2xl font-semibold text-[#0f1a13] mb-4">
+              <div className="p-8 rounded-2xl bg-gradient-to-br from-[#faf8f5] to-white dark:bg-gradient-to-br dark:from-[#0f1a13]/50 dark:to-[#1a2c24]/50 dark:text-white">
+                <h3 className="font-display text-2xl font-semibold text-[#0f1a13] mb-4 dark:text-white">
                   Questions Fréquentes
                 </h3>
-                <p className="text-[#6b6b6b] mb-4">
+                <p className="text-[#6b6b6b] mb-4 dark:text-white/70">
                   Avant de nous contacter, consultez notre FAQ qui répond aux questions les plus courantes.
                 </p>
                 <Dialog open={modalStates.faq} onOpenChange={(open) => setModalStates(prev => ({ ...prev, faq: open }))}>
@@ -617,7 +619,7 @@ export function Contact() {
                     </Button>
                   </DialogTrigger>
                   <DialogContent className="sm:max-w-3xl max-h-[90vh] overflow-hidden flex flex-col">
-                    <DialogHeader className="border-b border-gray-200 pb-6">
+                    <DialogHeader className="pb-6 dark:border-b dark:border-[#1a2c24]">
                       <div className="space-y-3">
                         <motion.div
                           initial={{ opacity: 0, y: -20 }}
@@ -648,10 +650,10 @@ export function Contact() {
                               onClick={() => setExpandedFaqIndex(expandedFaqIndex === index ? null : index)}
                               className="w-full"
                             >
-                              <div className="relative rounded-xl overflow-hidden bg-gradient-to-br from-[#faf8f5] to-white border border-[#1a6b3c]/10 hover:border-[#1a6b3c]/20 transition-all duration-300 hover:shadow-lg">
+                              <div className="relative rounded-xl overflow-hidden bg-gradient-to-br from-[#faf8f5] to-white hover:shadow-lg dark:bg-gradient-to-br dark:from-[#0f1a13]/50 dark:to-[#1a2c24]/50 dark:hover:shadow-lg dark:shadow-white/10">
                                 {/* Animated Background Gradient */}
                                 <motion.div
-                                  className="absolute inset-0 bg-gradient-to-r from-[#1a6b3c]/0 via-[#46b17f]/0 to-[#1a6b3c]/0 opacity-0 group-hover:opacity-5 transition-opacity duration-300"
+                                  className="absolute inset-0 bg-gradient-to-r from-[#1a6b3c]/0 via-[#46b17f]/0 to-[#1a6b3c]/0 opacity-0 group-hover:opacity-5 transition-opacity duration-300 dark:group-hover:opacity-10"
                                   animate={{
                                     backgroundPosition: expandedFaqIndex === index ? "200% 0" : "0% 0"
                                   }}
@@ -700,7 +702,7 @@ export function Contact() {
                                   transition={{ duration: 0.3 }}
                                   className="overflow-hidden"
                                 >
-                                  <div className="border-t border-[#1a6b3c]/10 bg-gradient-to-br from-[#1a6b3c]/2 to-[#46b17f]/2 px-5 py-4">
+                                  <div className="bg-gradient-to-br from-[#1a6b3c]/2 to-[#46b17f]/2 px-5 py-4 dark:bg-gradient-to-br dark:from-[#1a6b3c]/5 dark:to-[#46b17f]/5">
                                     <div className="flex gap-3">
                                       <div className="flex-shrink-0 mt-1">
                                         <motion.div

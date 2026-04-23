@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Heart, Users, BookOpen, TrendingUp, Check, Shield, Lock, Edit, CreditCard } from "lucide-react";
+import { Heart, Users, BookOpen, TrendingUp, Check, Shield, Lock, Edit, CreditCard, Smartphone, Wallet, Building } from "lucide-react";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { useState, useEffect } from "react";
 import {
@@ -59,7 +59,21 @@ export function Donation() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    alert(`Merci pour votre don de ${donationData.amount} FCFA ! Nous vous contacterons bientôt pour finaliser le paiement.`);
+    let paymentMethodText = "";
+    switch (donationData.paymentMethod) {
+      case "momopay":
+        paymentMethodText = "MoMo Pay";
+        break;
+      case "paypal":
+        paymentMethodText = "PayPal";
+        break;
+      case "bank":
+        paymentMethodText = "Virement bancaire";
+        break;
+      default:
+        paymentMethodText = donationData.paymentMethod;
+    }
+    alert(`Merci pour votre don de ${donationData.amount} FCFA !\nMode de paiement: ${paymentMethodText}\nNous vous contacterons bientôt pour finaliser le paiement.`);
     setDonationData({ amount: "", name: "", email: "", phone: "", paymentMethod: "" });
     setSelectedAmount(null);
     setCustomAmount("");
@@ -98,7 +112,6 @@ export function Donation() {
   ];
 
   const benefits = [
-    "Reçu fiscal pour déduction d'impôts",
     "Rapport d'impact trimestriel",
     "Invitation aux événements exclusifs",
     "Reconnaissance publique (si souhaité)"
@@ -111,6 +124,32 @@ export function Donation() {
     }, 5000);
     return () => clearInterval(interval);
   }, []);
+
+  const getPaymentMethodIcon = (method: string) => {
+    switch (method) {
+      case "momopay":
+        return <Smartphone size={20} />;
+      case "paypal":
+        return <Wallet size={20} />;
+      case "bank":
+        return <Building size={20} />;
+      default:
+        return <CreditCard size={20} />;
+    }
+  };
+
+  const getPaymentMethodLabel = (method: string) => {
+    switch (method) {
+      case "momopay":
+        return "MoMo Pay (MTN, Moov)";
+      case "paypal":
+        return "PayPal";
+      case "bank":
+        return "Virement bancaire";
+      default:
+        return method;
+    }
+  };
 
   return (
     <div className="bg-[#faf8f5]">
@@ -192,7 +231,7 @@ export function Donation() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="inline-flex items-center gap-3 rounded-full border border-[#f6c34b]/30 bg-[#f6c34b]/10 px-4 py-2 text-sm font-medium text-[#f6c34b] backdrop-blur-xl mb-6"
+                className="inline-flex items-center gap-3 rounded-full bg-[#f6c34b]/10 px-4 py-2 text-sm font-medium text-[#f6c34b] backdrop-blur-xl mb-6"
               >
                 <motion.div
                   animate={{ scale: [1, 1.3, 1] }}
@@ -211,7 +250,7 @@ export function Donation() {
               </h1>
 
               <p className="text-lg leading-8 text-white/80 mb-8">
-                Chaque don, aussi modeste soit-il, contribue à bâtir l'avenir de centaines de jeunes béninois. Rejoignez notre communauté de bienfaiteurs et faites partie du changement.
+                Chaque don, aussi modeste soit-il, contribue à bâtir l'avenir de centaines de jeunes béninois et africains. Rejoignez notre communauté de bienfaiteurs et faites partie du changement.
               </p>
 
               <div className="space-y-4 mb-8">
@@ -243,7 +282,7 @@ export function Donation() {
                   >
                     <div className="w-2 h-2 rounded-full bg-white" />
                   </motion.div>
-                  <span>Reconnaissance et suivi personnalisé</span>
+                  <span>Reconnaissance</span>
                 </div>
               </div>
 
@@ -260,7 +299,7 @@ export function Donation() {
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="inline-flex items-center justify-center rounded-2xl border border-white/30 bg-white/10 px-8 py-4 text-base font-semibold text-white backdrop-blur-xl transition-all duration-300 hover:bg-white/20"
+                  className="inline-flex items-center justify-center rounded-2xl bg-white/10 px-8 py-4 text-base font-semibold text-white backdrop-blur-xl transition-all duration-300 hover:bg-white/20"
                 >
                   Voir l'impact
                 </motion.button>
@@ -275,7 +314,7 @@ export function Donation() {
               className="relative flex items-center justify-center"
             >
               {/* Impact Visualization */}
-              <div className="w-full h-full rounded-[32px] border border-white/10 bg-white/5 p-2 shadow-2xl shadow-black/20 backdrop-blur-xl flex flex-col">
+              <div className="w-full h-full rounded-[32px] bg-white/5 p-2 shadow-2xl shadow-black/20 backdrop-blur-xl flex flex-col">
                 <div className="overflow-hidden rounded-[28px] bg-[#0f1a13] flex-1 min-h-[500px]">
                   <motion.div
                     key={activeImageIndex}
@@ -293,20 +332,20 @@ export function Donation() {
                   </motion.div>
                 </div>
                 <div className="flex justify-center gap-2 mt-4 pb-4">
-                    {images.map((_, index) => (
-                      <motion.button
-                        key={index}
-                        onClick={() => setActiveImageIndex(index)}
-                        className={`h-2 rounded-full transition-all ${
-                          index === activeImageIndex
-                            ? "w-8 bg-[#f6c34b]"
-                            : "w-2 bg-white/30 hover:bg-white/60"
-                        }`}
-                        whileHover={{ scale: 1.2 }}
-                      />
-                    ))}
-                  </div>
+                  {images.map((_, index) => (
+                    <motion.button
+                      key={index}
+                      onClick={() => setActiveImageIndex(index)}
+                      className={`h-2 rounded-full transition-all ${
+                        index === activeImageIndex
+                          ? "w-8 bg-[#f6c34b]"
+                          : "w-2 bg-white/30 hover:bg-white/60"
+                      }`}
+                      whileHover={{ scale: 1.2 }}
+                    />
+                  ))}
                 </div>
+              </div>
             </motion.div>
           </div>
         </div>
@@ -319,7 +358,7 @@ export function Donation() {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="mt-8 text-center"
         >
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 px-6 py-3">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-xl px-6 py-3">
             <motion.div
               animate={{ rotate: [0, 360] }}
               transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
@@ -405,7 +444,7 @@ export function Donation() {
                   <DialogTrigger asChild>
                     <Button
                       variant="outline"
-                      className="w-full px-4 py-3 h-auto justify-start text-left font-normal border-[#1a6b3c]/20 bg-[#faf8f5] hover:bg-[#f0ede7] transition-colors"
+                      className="w-full px-4 py-3 h-auto justify-start text-left font-normal bg-[#faf8f5] hover:bg-[#f0ede7] transition-colors"
                     >
                       <div className="flex items-center gap-3 w-full">
                         <Edit size={16} className="text-[#1a6b3c]" />
@@ -459,7 +498,7 @@ export function Donation() {
                     <DialogTrigger asChild>
                       <Button
                         variant="outline"
-                        className="w-full px-4 py-3 h-auto justify-start text-left font-normal border-[#1a6b3c]/20 bg-[#faf8f5] hover:bg-[#f0ede7] transition-colors"
+                        className="w-full px-4 py-3 h-auto justify-start text-left font-normal bg-[#faf8f5] hover:bg-[#f0ede7] transition-colors"
                       >
                         <div className="flex items-center gap-3 w-full">
                           <Edit size={16} className="text-[#1a6b3c]" />
@@ -510,7 +549,7 @@ export function Donation() {
                     <DialogTrigger asChild>
                       <Button
                         variant="outline"
-                        className="w-full px-4 py-3 h-auto justify-start text-left font-normal border-[#1a6b3c]/20 bg-[#faf8f5] hover:bg-[#f0ede7] transition-colors"
+                        className="w-full px-4 py-3 h-auto justify-start text-left font-normal bg-[#faf8f5] hover:bg-[#f0ede7] transition-colors"
                       >
                         <div className="flex items-center gap-3 w-full">
                           <Edit size={16} className="text-[#1a6b3c]" />
@@ -562,7 +601,7 @@ export function Donation() {
                     <DialogTrigger asChild>
                       <Button
                         variant="outline"
-                        className="w-full px-4 py-3 h-auto justify-start text-left font-normal border-[#1a6b3c]/20 bg-[#faf8f5] hover:bg-[#f0ede7] transition-colors"
+                        className="w-full px-4 py-3 h-auto justify-start text-left font-normal bg-[#faf8f5] hover:bg-[#f0ede7] transition-colors"
                       >
                         <div className="flex items-center gap-3 w-full">
                           <Edit size={16} className="text-[#1a6b3c]" />
@@ -606,7 +645,7 @@ export function Donation() {
                 </div>
               </div>
 
-              {/* Payment Method */}
+              {/* Payment Method - Updated with MoMo Pay, PayPal, Bancaire */}
               <div className="mb-8">
                 <label className="block font-semibold text-[#0f1a13] mb-4">
                   Mode de paiement
@@ -615,12 +654,12 @@ export function Donation() {
                   <DialogTrigger asChild>
                     <Button
                       variant="outline"
-                      className="w-full px-4 py-3 h-auto justify-start text-left font-normal border-[#1a6b3c]/20 bg-[#faf8f5] hover:bg-[#f0ede7] transition-colors"
+                      className="w-full px-4 py-3 h-auto justify-start text-left font-normal bg-[#faf8f5] hover:bg-[#f0ede7] transition-colors"
                     >
                       <div className="flex items-center gap-3 w-full">
-                        <CreditCard size={16} className="text-[#1a6b3c]" />
+                        {donationData.paymentMethod ? getPaymentMethodIcon(donationData.paymentMethod) : <CreditCard size={16} className="text-[#1a6b3c]" />}
                         <span className={donationData.paymentMethod ? "text-[#0f1a13]" : "text-[#6b6b6b]"}>
-                          {donationData.paymentMethod || "Cliquez pour choisir le mode de paiement"}
+                          {donationData.paymentMethod ? getPaymentMethodLabel(donationData.paymentMethod) : "Cliquez pour choisir le mode de paiement"}
                         </span>
                       </div>
                     </Button>
@@ -632,18 +671,65 @@ export function Donation() {
                         Choisissez votre méthode de paiement préférée
                       </DialogDescription>
                     </DialogHeader>
-                    <div className="space-y-4">
-                      <Select value={tempValues.paymentMethod} onValueChange={(value) => setTempValues(prev => ({ ...prev, paymentMethod: value }))}>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Sélectionnez un mode de paiement" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="mobile-money">Mobile Money (MTN, Moov)</SelectItem>
-                          <SelectItem value="bank-transfer">Virement bancaire</SelectItem>
-                        </SelectContent>
-                      </Select>
+                    <div className="space-y-3">
+                      {/* MoMo Pay Option */}
+                      <div
+                        onClick={() => setTempValues(prev => ({ ...prev, paymentMethod: "momopay" }))}
+                        className={`flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer transition-all ${
+                          tempValues.paymentMethod === "momopay"
+                            ? "border-[#1a6b3c] bg-[#1a6b3c]/5"
+                            : "border-gray-200 hover:border-[#1a6b3c]/50"
+                        }`}
+                      >
+                        <div className="w-12 h-12 bg-[#f6c34b]/10 rounded-xl flex items-center justify-center">
+                          <Smartphone size={24} className="text-[#1a6b3c]" />
+                        </div>
+                        <div className="flex-1">
+                          <p className="font-semibold text-[#0f1a13]">MoMo Pay</p>
+                          <p className="text-sm text-[#6b6b6b]">Paiement mobile via MTN Money ou Moov Money</p>
+                        </div>
+                        {tempValues.paymentMethod === "momopay" && <Check size={20} className="text-[#1a6b3c]" />}
+                      </div>
+
+                      {/* PayPal Option */}
+                      <div
+                        onClick={() => setTempValues(prev => ({ ...prev, paymentMethod: "paypal" }))}
+                        className={`flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer transition-all ${
+                          tempValues.paymentMethod === "paypal"
+                            ? "border-[#1a6b3c] bg-[#1a6b3c]/5"
+                            : "border-gray-200 hover:border-[#1a6b3c]/50"
+                        }`}
+                      >
+                        <div className="w-12 h-12 bg-[#f6c34b]/10 rounded-xl flex items-center justify-center">
+                          <Wallet size={24} className="text-[#1a6b3c]" />
+                        </div>
+                        <div className="flex-1">
+                          <p className="font-semibold text-[#0f1a13]">PayPal</p>
+                          <p className="text-sm text-[#6b6b6b]">Paiement sécurisé international</p>
+                        </div>
+                        {tempValues.paymentMethod === "paypal" && <Check size={20} className="text-[#1a6b3c]" />}
+                      </div>
+
+                      {/* Virement Bancaire Option */}
+                      <div
+                        onClick={() => setTempValues(prev => ({ ...prev, paymentMethod: "bank" }))}
+                        className={`flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer transition-all ${
+                          tempValues.paymentMethod === "bank"
+                            ? "border-[#1a6b3c] bg-[#1a6b3c]/5"
+                            : "border-gray-200 hover:border-[#1a6b3c]/50"
+                        }`}
+                      >
+                        <div className="w-12 h-12 bg-[#f6c34b]/10 rounded-xl flex items-center justify-center">
+                          <Building size={24} className="text-[#1a6b3c]" />
+                        </div>
+                        <div className="flex-1">
+                          <p className="font-semibold text-[#0f1a13]">Virement bancaire</p>
+                          <p className="text-sm text-[#6b6b6b]">Transfert direct depuis votre compte bancaire</p>
+                        </div>
+                        {tempValues.paymentMethod === "bank" && <Check size={20} className="text-[#1a6b3c]" />}
+                      </div>
                     </div>
-                    <DialogFooter>
+                    <DialogFooter className="mt-6">
                       <Button
                         onClick={() => handleModalSubmit('paymentMethod', tempValues.paymentMethod)}
                         disabled={!tempValues.paymentMethod}
@@ -719,7 +805,7 @@ export function Donation() {
                   Autres façons d'aider
                 </h3>
                 <ul className="space-y-3 text-[#6b6b6b]">
-                  <li>→ Devenir mentor bénévole</li>
+                  <li>→ Devenir formateur</li>
                   <li>→ Partager nos contenus sur les réseaux sociaux</li>
                   <li>→ Proposer un partenariat institutionnel</li>
                   <li>→ Offrir des ressources matérielles</li>

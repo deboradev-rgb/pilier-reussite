@@ -1,13 +1,20 @@
 import { Outlet, Link, useLocation } from "react-router";
-import { Menu, X, Heart, ChevronDown } from "lucide-react";
+import { Menu, X, Heart, Moon, Sun, ChevronDown } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { useTheme } from "next-themes";
 import logo from "../../assets/LOGO-SABS-FOND (4).png";
 
 export function Layout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const { theme, setTheme } = useTheme();
   const location = useLocation();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -41,8 +48,8 @@ export function Layout() {
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-white/90 backdrop-blur-xl shadow-lg"
-            : "bg-white/40 backdrop-blur-md"
+            ? "bg-white/90 backdrop-blur-xl shadow-lg dark:bg-[#0f1a13]/95 dark:shadow-none"
+            : "bg-white/40 backdrop-blur-md dark:bg-[#0f1a13]/80"
         }`}
       >
         <div className="container mx-auto px-4 lg:px-8">
@@ -115,11 +122,19 @@ export function Layout() {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.4 }}
-              className="hidden lg:block"
+              className="hidden lg:flex items-center gap-3"
             >
+              <button
+                type="button"
+                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                className="inline-flex items-center justify-center rounded-full border border-[#1a6b3c]/20 bg-white/90 px-3 py-2 text-sm font-medium text-[#0f1a13] transition-all hover:bg-[#1a6b3c]/10 dark:border-[#d4a829]/30 dark:bg-[#0f1a13]/95 dark:text-white"
+              >
+                {mounted && theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+              </button>
+
               <Link
                 to="/donation"
-                className="group px-6 py-2.5 bg-white/95 text-[#0f1a13] font-semibold rounded-full border border-[#dc2626]/20 hover:shadow-xl transition-all duration-300 hover:scale-105"
+                className="group px-6 py-2.5 bg-white/95 text-[#0f1a13] font-semibold rounded-full border border-[#dc2626]/20 hover:shadow-xl transition-all duration-300 hover:scale-105 dark:bg-[#1a6b3c] dark:text-white dark:border-transparent"
               >
                 <motion.div
                   className="relative flex items-center gap-2"
@@ -136,7 +151,7 @@ export function Layout() {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-[#0f1a13] hover:text-[#1a6b3c] transition-colors"
+              className="lg:hidden p-2 text-[#0f1a13] hover:text-[#1a6b3c] dark:text-[#f8fafc] dark:hover:text-[#c9a227] transition-colors"
               aria-label="Toggle menu"
             >
               <motion.div
@@ -159,7 +174,7 @@ export function Layout() {
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="lg:hidden bg-gradient-to-br from-white/95 to-white/90 backdrop-blur-xl border-t border-[#1a6b3c]/10"
             >
-              <div className="container mx-auto px-4 py-6 space-y-3">
+              <div className="container mx-auto px-4 py-6 space-y-3 dark:bg-[#0f1a13]/95">
                 {navLinks.map((link, index) => (
                   <motion.div
                     key={link.path}
@@ -171,8 +186,8 @@ export function Layout() {
                       to={link.path}
                       className={`block px-4 py-3 font-medium text-base rounded-lg transition-all duration-300 ${
                         location.pathname === link.path
-                          ? "text-[#1a6b3c] bg-[#1a6b3c]/10 border-l-4 border-[#1a6b3c]"
-                          : "text-[#0f1a13] hover:bg-[#1a6b3c]/5 hover:text-[#1a6b3c]"
+                          ? "text-[#1a6b3c] bg-[#1a6b3c]/10 border-l-4 border-[#1a6b3c] dark:text-[#c9a227] dark:bg-[#111916]/80"
+                          : "text-[#0f1a13] hover:bg-[#1a6b3c]/5 hover:text-[#1a6b3c] dark:text-[#e5e7eb] dark:hover:bg-[#1a6b3c]/10 dark:hover:text-[#c9a227]"
                       }`}
                     >
                       {link.label}
@@ -185,9 +200,17 @@ export function Layout() {
                   transition={{ delay: navLinks.length * 0.05 + 0.1, duration: 0.3 }}
                   className="pt-3"
                 >
+                  <button
+                    type="button"
+                    onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                    className="mb-3 inline-flex items-center justify-center rounded-full border border-[#1a6b3c]/20 bg-white/90 px-4 py-2 text-sm font-medium text-[#0f1a13] transition-all hover:bg-[#1a6b3c]/10 dark:border-[#d4a829]/30 dark:bg-[#0f1a13]/95 dark:text-white"
+                  >
+                    {mounted && theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+                    <span className="ml-2">{mounted && theme === "dark" ? "Clair" : "Sombre"}</span>
+                  </button>
                   <Link
                     to="/donation"
-                    className="block w-full text-center px-6 py-3 bg-white/95 text-[#0f1a13] font-semibold rounded-full border border-[#dc2626]/20 hover:shadow-lg transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2"
+                    className="block w-full text-center px-6 py-3 bg-white/95 text-[#0f1a13] font-semibold rounded-full border border-[#dc2626]/20 hover:shadow-lg transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2 dark:bg-[#1a6b3c] dark:text-white dark:border-transparent"
                   >
                     <Heart size={16} className="text-[#dc2626]" />
                     Faire un don
@@ -233,7 +256,7 @@ export function Layout() {
                 </motion.div>
               </div>
               <p className="text-gray-400 text-sm leading-relaxed">
-                Bâtir une génération d'étudiants transformés, influents et autonomes au Bénin.
+                Bâtir une génération d'étudiants transformés, influents et autonomes au Bénin et en Afrique.
               </p>
             </div>
 
@@ -272,8 +295,8 @@ export function Layout() {
                 Contact
               </h4>
               <ul className="space-y-3 text-sm text-gray-400">
-                <li>Email: contact@pilierreussite.org</li>
-                <li>Tél: +229 XX XX XX XX</li>
+                <li>Email: pilierdelareussite@gmail.com</li>
+                <li>Tél: +229 65 65 31 31</li>
                 <li>Cotonou, Bénin</li>
               </ul>
             </div>
